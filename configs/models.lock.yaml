@@ -1,0 +1,62 @@
+schema_version: 1
+
+# Model weights are downloaded locally and must never be committed.
+models:
+  voxcpm2:
+    repository: openbmb/VoxCPM2
+    revision: bffb3df5a29440629464e5e839f4d214c8714c3d
+    local_dir: models/VoxCPM2
+    approximate_size_gib: 4.62
+    gated: false
+
+  stable_audio_3_medium:
+    repository: stabilityai/stable-audio-3-medium
+    revision: 27b5a21b791b1b033d193a9e1e3ce78493f102f9
+    local_dir: models/Stable-Audio-3-Medium
+    approximate_size_gib: 9.73
+    gated: true
+
+  faster_whisper_large_v3:
+    repository: Systran/faster-whisper-large-v3
+    revision: edaa852ec7e145841d8ffdb056a99866b5f0a478
+    local_dir: models/large-v3
+    approximate_size_gib: 2.88
+    gated: false
+
+  clap_audio_selector:
+    repository: laion/clap-htsat-unfused
+    revision: 8fa0f1c6d0433df6e97c127f64b2a1d6c0dcda8a
+    local_dir: models/clap-htsat-unfused
+    approximate_size_gib: 0.58
+    gated: false
+
+source_repositories:
+  moss_tts:
+    repository: https://github.com/OpenMOSS/MOSS-TTS.git
+    revision: 58b20a0d5fcc6766658d50967a90a9d890009a46
+    local_dir: vendor/MOSS-TTS
+
+  stable_audio_3:
+    repository: https://github.com/Stability-AI/stable-audio-3.git
+    revision: 9ae61a0ae72fb22c80caf00378c61882fff25921
+    local_dir: vendor/stable-audio-3
+
+python_packages:
+  voxcpm: "2.0.3"
+  faster-whisper: "1.2.1"
+  qwen-tts: "0.1.1"
+
+optional_models:
+  moss_soundeffect_v2:
+    repository: OpenMOSS-Team/MOSS-SoundEffect-v2.0
+    revision: e35df4d82fbe87fcd5d14e5d100e349c0c3c076d
+    local_dir: models/MOSS-SoundEffect-v2.0
+    approximate_size_gib: 10.46
+    gated: false
+
+  qwen3_tts_voice_design:
+    repository: Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign
+    revision: 5ecdb67327fd37bb2e042aab12ff7391903235d3
+    local_dir: models/Qwen3-TTS-12Hz-1.7B-VoiceDesign
+    approximate_size_gib: 4.21
+    gated: false

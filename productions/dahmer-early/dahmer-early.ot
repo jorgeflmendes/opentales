@@ -1,0 +1,763 @@
+production {
+  title "The Nine-Year Silence"
+  language "en-US"
+  synopsis "A victim-centered documentary episode about Jeffrey Dahmer's earliest known cases, the nine-year gap in the record, and the evidence that later connected them."
+  seed 20260803
+
+  narrator narrator {
+    persona "A restrained English-language investigative documentary narrator, male, early forties, with a low close-microphone baritone. Low-energy, grave, unsmiling, humane, precise, and unsensational. He speaks to one listener at a steady natural pace, lets silence carry weight, marks uncertainty clearly, and never shouts, laughs, cries, or performs a trailer cadence."
+    voice_seed 4815162342
+    voice_pitch_hz 105
+    reference "narrator-reference.wav"
+    reference_text "The facts do not need embellishment. They need patience, precision, and enough silence for their meaning to become clear."
+    reference_sha256 "0b9ec54d87c058589b4c8b5c58e6c95d93e7b206def00be51ec4eb3a7b1f0dab"
+  }
+
+  preset narrator-default {
+    emotion neutral
+    intensity 0.12
+    pace 116
+    style "plain editorial narration"
+    direction "Low, intimate documentary delivery; natural phrasing, no trailer cadence, no character performance."
+    gain -2dB
+    breath false
+    emphasis ""
+  }
+
+  music signature generate {
+    seed 32001
+    prompt "Restrained investigative podcast signature, three low felt-piano notes, warm analog pulse, sober editorial finish."
+    negative "voices, singing, horror stinger, trailer boom, scratching strings, circus, comedy, magic, fantasy, reversed audio"
+    intensity 0.28
+    bpm 64
+    key "D minor"
+    brightness 0.30
+    width 1.20
+  }
+
+  music opening generate {
+    seed 32002
+    prompt "Premium investigative documentary opening, sparse felt piano, low bowed bass, restrained analog pulse, patient space, no dominant melody."
+    negative "voices, singing, horror stinger, trailer boom, aggressive percussion, scratching strings, circus, comedy, magic, fantasy, reversed audio"
+    intensity 0.32
+    bpm 62
+    key "D minor"
+    brightness 0.28
+    width 1.24
+  }
+
+  music inquiry generate {
+    seed 32003
+    prompt "Quiet forensic documentary underscore, sparse low piano intervals, dry muted pulse, measured uncertainty, minimal arrangement."
+    negative "voices, singing, horror, suspense riser, trailer, sentimental melody, chimes, shimmer, magic, fantasy, reversed audio"
+    intensity 0.25
+    bpm 60
+    key "D minor"
+    brightness 0.25
+    width 1.18
+  }
+
+  music record generate {
+    seed 32004
+    prompt "Sober archival investigation underscore, restrained felt piano and soft low strings, precise editorial rhythm, subdued and humane."
+    negative "voices, singing, horror, trailer, triumphant melody, percussion hits, chimes, magic, fantasy, reversed audio"
+    intensity 0.26
+    bpm 66
+    key "D minor"
+    brightness 0.31
+    width 1.20
+  }
+
+  music coda generate {
+    seed 32005
+    prompt "Reflective documentary closing music, warm felt piano, quiet sustained bass, unresolved but humane final cadence."
+    negative "voices, singing, sentimental swell, triumph, horror, trailer boom, chimes, magic, fantasy, reversed audio"
+    intensity 0.24
+    bpm 60
+    key "D minor"
+    brightness 0.34
+    width 1.20
+  }
+
+  sfx ohio-roadside generate {
+    seed 42001
+    prompt "Unprocessed documentary field recording from one fixed stereo microphone beside a quiet rural Ohio road in early summer; steady light air in leaves, sparse distant tire wash, natural open roadside ambience, no foreground event."
+    negative "speech, music, melody, tonal drone, synthesizer, pad, shimmer, chime, magic spell, mana, fantasy, whoosh, sweep, riser, reverb swell, game sound, siren, footsteps, impact, digital glitch"
+    duration 20s
+  }
+
+  sfx milwaukee-night generate {
+    seed 42002
+    prompt "Unprocessed documentary field recording from one fixed stereo microphone on a quiet Milwaukee city block on a cold night; low broadband winter air, distant ordinary traffic, subtle building ventilation, no foreground event."
+    negative "speech, music, melody, tonal drone, synthesizer, pad, shimmer, chime, magic spell, mana, fantasy, whoosh, sweep, riser, reverb swell, game sound, siren, footsteps, impact, digital glitch"
+    duration 20s
+  }
+
+  sfx archive-room generate {
+    seed 42003
+    prompt "Unprocessed documentary room tone from one fixed stereo microphone in a quiet municipal records room; steady low HVAC air, subdued natural interior noise, no discrete action."
+    negative "speech, music, melody, tonal drone, synthesizer, pad, shimmer, chime, magic spell, mana, fantasy, whoosh, sweep, riser, reverb swell, game sound, typing, paper, footsteps, impact, digital glitch"
+    duration 18s
+  }
+
+  audio nicole-childress-call file "nicole-childress-911-excerpt.wav" {
+    sha256 "998cea8b6ca827536ba7de3db664f19a60cce79b6ebd0ce0875b4c9205f0f885"
+    speaker "Milwaukee emergency operator and Nicole Childress"
+    kind "emergency_call"
+    source_url "https://www.youtube.com/watch?v=3ABn_Zztb30"
+    title "Glenda Cleveland's REAL 911 call trying to SAVE Konerak Sinthasomphone!"
+    license "Public Milwaukee emergency recording released to the press in 1991, used here as a short documentary excerpt for reporting, criticism, and historical context. The third-party source is not covered by this repository's MIT license."
+    verification "Continuous excerpt from approximately 00:53.05 to 01:09.10 of the historical upload. The words were cross-checked against the August 2, 1991 Associated Press transcript and the FBI FOIA file, Part 05. Only conservative filtering, denoising, dynamic normalization, and boundary fades were applied. No speech was removed, rearranged, replaced, or time-stretched within the excerpt."
+    transcript "Emergency operator seventy-one. Okay, hi. Um, this, uh, I'm on Twenty-fifth and State, and there's this young man. He is butt naked. He has been beaten up. He's very bruised up. He can't stand. [Unclear.] He has no clothes on. He was really hurt."
+  }
+}
+
+timeline {
+  scene warning "Content Warning" {
+    say narrator using narrator-default {
+      text """
+      This episode discusses murder, missing young men, failures by police, and a real nine one one call involving an injured child.
+      """
+    }
+    pause 700ms
+    say narrator using narrator-default {
+      text """
+      It avoids graphic detail. The archival voice is real and has not been recreated with artificial intelligence.
+      """
+    }
+    pause 1100ms
+  }
+
+  scene prologue "May 27, 1991" {
+    music play opening {
+      gain -30dB
+      fade_in 1200ms
+      duck -9dB
+      duck_attack 180ms
+      duck_release 750ms
+    }
+    say narrator {
+      emotion neutral
+      intensity 0.38
+      pace 100
+      style "archival prologue"
+      direction "State the date and place with clinical precision, not suspense."
+      gain -1dB
+      breath false
+      emphasis "May twenty-seventh, nineteen ninety-one"
+      text """
+      Milwaukee. May twenty-seventh, nineteen ninety-one. It is just after two in the morning.
+      """
+    }
+    pause 700ms
+    say narrator {
+      emotion neutral
+      intensity 0.42
+      pace 102
+      style "archival prologue"
+      direction "Keep the child and the witnesses at the center."
+      gain -1dB
+      breath false
+      emphasis "fourteen-year-old"
+      text """
+      Three women have found a fourteen-year-old boy outside, disoriented, injured, and without clothes. One of them, Nicole Childress, calls for help.
+      """
+    }
+    pause 800ms
+    say narrator {
+      emotion neutral
+      intensity 0.36
+      pace 98
+      style "archival prologue"
+      direction "Introduce the recording plainly and leave a clean pause before it."
+      gain -1dB
+      breath false
+      emphasis "real emergency recording"
+      text """
+      What follows is a short excerpt from the real emergency recording.
+      """
+    }
+    pause 700ms
+    music stop opening {
+      fade_out 900ms
+    }
+    audio play nicole-childress-call as nicole-childress-call {
+      gain -12dB
+      pre 500ms
+      post 1300ms
+      mode blocking
+      anchor "What follows is a short excerpt from the real emergency recording."
+      occurrence 1
+      offset 0ms
+    }
+    say narrator {
+      emotion melancholy
+      intensity 0.44
+      pace 92
+      style "archival prologue"
+      direction "Report the institutional failure without anger or performance."
+      gain -1dB
+      breath false
+      emphasis "returned"
+      text """
+      Police arrived. They accepted Jeffrey Dahmer's explanation and returned Konerak to the apartment. Dahmer killed him after the officers left.
+      """
+    }
+    pause 1000ms
+    say narrator {
+      emotion neutral
+      intensity 0.40
+      pace 96
+      style "archival prologue"
+      direction "Make the chronology explicit and transition backward without drama."
+      gain -1dB
+      breath false
+      emphasis "thirteen years earlier"
+      text """
+      That call belongs near the end of the known chronology. Our story begins thirteen years earlier, before anyone knew there was a chronology at all.
+      """
+    }
+    pause 1200ms
+  }
+
+  scene title "Title" {
+    music play signature {
+      gain -25dB
+      fade_in 500ms
+      duck -9dB
+      duck_attack 180ms
+      duck_release 750ms
+    }
+    wait 1800ms
+    say narrator {
+      emotion neutral
+      intensity 0.34
+      pace 82
+      style "series title"
+      direction "Low, intimate title; finish downward and leave space."
+      gain -1.5dB
+      breath false
+      emphasis "Nine-Year Silence"
+      text """
+      The Nine-Year Silence.
+      """
+    }
+    pause 700ms
+    say narrator {
+      emotion neutral
+      intensity 0.28
+      pace 88
+      style "series title"
+      direction "Clean editorial subtitle, no ominous performance."
+      gain -1.5dB
+      breath false
+      emphasis "first known cases"
+      text """
+      The first known cases, and the limits of the record.
+      """
+    }
+    pause 900ms
+    music stop signature {
+      fade_out 1400ms
+    }
+  }
+
+  scene hicks "June 1978 — Steven Hicks" {
+    region ambience-ohio-roadside-hicks-bed-start use sfx ohio-roadside from hicks-bed-start to hicks-bed-end {
+      fit loop
+      gain -40dB
+      fade_in 1600ms
+      fade_out 2000ms
+      curve equal_power
+      pan -0.08
+      width 1.28
+      role ambience
+      duck -11dB
+      duck_attack 250ms
+      duck_release 900ms
+    }
+    music play record {
+      gain -31dB
+      fade_in 900ms
+      duck -8dB
+      duck_attack 180ms
+      duck_release 650ms
+    }
+    mark hicks-bed-start
+    say narrator {
+      emotion neutral
+      intensity 0.40
+      pace 104
+      style "factual reconstruction"
+      direction "Victim-centered reporting; do not dramatize the encounter."
+      gain -1dB
+      breath false
+      emphasis "Steven Mark Hicks"
+      text """
+      On June eighteenth, nineteen seventy-eight, Steven Mark Hicks was eighteen years old and hitchhiking to a concert near Bath, Ohio.
+      """
+    }
+    pause 700ms
+    say narrator {
+      emotion neutral
+      intensity 0.42
+      pace 104
+      style "factual reconstruction"
+      direction "Separate later confession from contemporaneous fact."
+      gain -1dB
+      breath false
+      emphasis "later confessed"
+      text """
+      Dahmer later confessed that he picked Steven up, brought him to the Dahmer family home, and killed him when Steven wanted to leave.
+      """
+    }
+    pause 750ms
+    say narrator {
+      emotion melancholy
+      intensity 0.48
+      pace 98
+      style "factual reconstruction"
+      direction "Emphasize the family's long uncertainty rather than forensic detail."
+      gain -1dB
+      breath false
+      emphasis "thirteen years"
+      text """
+      Steven's family had no body, no crime scene, and no answer. For thirteen years, the case remained a disappearance.
+      """
+    }
+    pause 850ms
+    say narrator {
+      emotion neutral
+      intensity 0.42
+      pace 100
+      style "factual reconstruction"
+      direction "State the later corroboration precisely and non-graphically."
+      gain -1dB
+      breath false
+      emphasis "dental and X-ray records"
+      text """
+      In nineteen ninety-one, investigators recovered bone fragments near the property. Dental and X-ray records identified them as Steven's. The missing-person record had become a homicide case.
+      """
+    }
+    mark hicks-bed-end
+    pause 900ms
+    music stop record {
+      fade_out 1300ms
+    }
+  }
+
+  scene gap "The Nine-Year Gap" {
+    music play inquiry {
+      gain -30dB
+      fade_in 900ms
+      duck -8dB
+      duck_attack 180ms
+      duck_release 700ms
+    }
+    say narrator {
+      emotion suspense
+      intensity 0.44
+      pace 92
+      style "forensic uncertainty"
+      direction "Treat the gap as an evidentiary limit, never as supernatural mystery."
+      gain -1dB
+      breath false
+      emphasis "nine years"
+      text """
+      Then, in the known record, nine years pass.
+      """
+    }
+    pause 1100ms
+    say narrator {
+      emotion neutral
+      intensity 0.42
+      pace 98
+      style "forensic uncertainty"
+      direction "State exactly what a chronology can and cannot prove."
+      gain -1dB
+      breath false
+      emphasis "not evidence"
+      text """
+      There are no confirmed victims between Steven Hicks in nineteen seventy-eight and the next attributed death in nineteen eighty-seven. That blank is not evidence that nothing happened. It is also not permission to invent what did.
+      """
+    }
+    pause 900ms
+    say narrator {
+      emotion neutral
+      intensity 0.38
+      pace 100
+      style "forensic uncertainty"
+      direction "Close on the discipline of the record."
+      gain -1dB
+      breath false
+      emphasis "known record"
+      text """
+      It is simply the boundary of the known record.
+      """
+    }
+    pause 1000ms
+    music stop inquiry {
+      fade_out 1300ms
+    }
+  }
+
+  scene tuomi "November 1987 — Steven Tuomi" {
+    region ambience-milwaukee-night-tuomi-bed-start use sfx milwaukee-night from tuomi-bed-start to tuomi-bed-end {
+      fit loop
+      gain -41dB
+      fade_in 1500ms
+      fade_out 2000ms
+      curve equal_power
+      pan 0.08
+      width 1.26
+      role ambience
+      duck -11dB
+      duck_attack 250ms
+      duck_release 900ms
+    }
+    music play inquiry {
+      gain -32dB
+      fade_in 800ms
+      duck -8dB
+      duck_attack 180ms
+      duck_release 700ms
+    }
+    mark tuomi-bed-start
+    say narrator {
+      emotion neutral
+      intensity 0.40
+      pace 102
+      style "forensic uncertainty"
+      direction "Introduce Steven Tuomi as a person, then distinguish the confession."
+      gain -1dB
+      breath false
+      emphasis "Steven Walter Tuomi"
+      text """
+      In November nineteen eighty-seven, Steven Walter Tuomi was twenty-five. He had moved from Michigan to Milwaukee and disappeared there.
+      """
+    }
+    pause 750ms
+    say narrator {
+      emotion neutral
+      intensity 0.46
+      pace 98
+      style "forensic uncertainty"
+      direction "Make every limitation audible; no certainty beyond the evidence."
+      gain -1dB
+      breath false
+      emphasis "according to Dahmer"
+      text """
+      Years later, according to Dahmer, the two went to the Ambassador Hotel. Dahmer said he awoke to find Steven dead, but claimed he could not remember the killing itself.
+      """
+    }
+    pause 850ms
+    say narrator {
+      emotion neutral
+      intensity 0.44
+      pace 96
+      style "forensic uncertainty"
+      direction "State the missing evidence and legal consequence with precision."
+      gain -1dB
+      breath false
+      emphasis "no remains"
+      text """
+      No remains were recovered. There was no physical evidence that could independently establish what happened in that room, and prosecutors did not charge Dahmer with Steven's murder.
+      """
+    }
+    pause 900ms
+    say narrator {
+      emotion melancholy
+      intensity 0.46
+      pace 92
+      style "forensic uncertainty"
+      direction "End on the family's unresolved record, not the offender."
+      gain -1dB
+      breath false
+      emphasis "attribution"
+      text """
+      Steven Tuomi is therefore part of the accepted chronology through attribution, not a separate criminal conviction. That distinction is not doubt for entertainment. It is accuracy owed to him.
+      """
+    }
+    mark tuomi-bed-end
+    pause 1100ms
+    music stop inquiry {
+      fade_out 1400ms
+    }
+  }
+
+  scene milwaukee "1988 — James Doxtator and Richard Guerrero" {
+    region ambience-archive-room-milwaukee-bed-start use sfx archive-room from milwaukee-bed-start to milwaukee-bed-end {
+      fit loop
+      gain -42dB
+      fade_in 1500ms
+      fade_out 1900ms
+      curve equal_power
+      pan -0.05
+      width 1.18
+      role ambience
+      duck -12dB
+      duck_attack 250ms
+      duck_release 900ms
+    }
+    music play record {
+      gain -31dB
+      fade_in 800ms
+      duck -8dB
+      duck_attack 180ms
+      duck_release 650ms
+    }
+    mark milwaukee-bed-start
+    say narrator {
+      emotion neutral
+      intensity 0.42
+      pace 102
+      style "case record"
+      direction "Read the complaint as a record of people and corroboration, not a list."
+      gain -1dB
+      breath false
+      emphasis "James Doxtator"
+      text """
+      In January nineteen eighty-eight, fourteen-year-old James Doxtator disappeared in Milwaukee. His mother reported him missing. The later criminal complaint compared Dahmer's account with James's photograph, age, background, and identifying scars.
+      """
+    }
+    pause 850ms
+    say narrator {
+      emotion neutral
+      intensity 0.42
+      pace 102
+      style "case record"
+      direction "Keep Richard Guerrero's family effort at the center."
+      gain -1dB
+      breath false
+      emphasis "Richard Guerrero"
+      text """
+      In March, twenty-two-year-old Richard Guerrero disappeared. His father reported him missing and placed notices in local newspapers. Dahmer later identified Richard from a photograph and described the encounter to investigators.
+      """
+    }
+    pause 850ms
+    say narrator {
+      emotion melancholy
+      intensity 0.46
+      pace 94
+      style "case record"
+      direction "State the shared evidentiary problem quietly."
+      gain -1dB
+      breath false
+      emphasis "Neither family"
+      text """
+      Neither family had remains to bury. In both cases, investigators built the charge by testing a confession against details that already existed outside it.
+      """
+    }
+    mark milwaukee-bed-end
+    pause 1000ms
+    music stop record {
+      fade_out 1300ms
+    }
+  }
+
+  scene sears "March 1989 — Anthony Sears" {
+    music play record {
+      gain -30dB
+      fade_in 800ms
+      duck -8dB
+      duck_attack 180ms
+      duck_release 650ms
+    }
+    say narrator {
+      emotion neutral
+      intensity 0.42
+      pace 102
+      style "case record"
+      direction "Introduce the last case in scope with calm specificity."
+      gain -1dB
+      breath false
+      emphasis "Anthony Sears"
+      text """
+      On March twenty-sixth, nineteen eighty-nine, Anthony Sears was twenty-four. A friend last saw him leave a Milwaukee bar with a man named Jeff and drove them near Dahmer's grandmother's home.
+      """
+    }
+    pause 800ms
+    say narrator {
+      emotion neutral
+      intensity 0.42
+      pace 98
+      style "case record"
+      direction "Describe identification without graphic detail."
+      gain -1dB
+      breath false
+      emphasis "dental records"
+      text """
+      Unlike the two cases before his, physical remains were later recovered and identified through dental records. A witness, a confession, and forensic identification converged.
+      """
+    }
+    pause 900ms
+    say narrator {
+      emotion melancholy
+      intensity 0.48
+      pace 94
+      style "case record"
+      direction "Reject offender mythology in one restrained sentence."
+      gain -1dB
+      breath false
+      emphasis "Anthony"
+      text """
+      That evidence explains how Anthony entered the legal record. It cannot contain the life that was taken from him.
+      """
+    }
+    pause 1100ms
+    music stop record {
+      fade_out 1400ms
+    }
+  }
+
+  scene evidence "What the Record Can Prove" {
+    region ambience-archive-room-evidence-bed-start use sfx archive-room from evidence-bed-start to evidence-bed-end {
+      fit loop
+      gain -42dB
+      fade_in 1400ms
+      fade_out 2100ms
+      curve equal_power
+      pan 0.05
+      width 1.18
+      role ambience
+      duck -12dB
+      duck_attack 250ms
+      duck_release 900ms
+    }
+    music play inquiry {
+      gain -31dB
+      fade_in 900ms
+      duck -8dB
+      duck_attack 180ms
+      duck_release 700ms
+    }
+    mark evidence-bed-start
+    say narrator {
+      emotion neutral
+      intensity 0.42
+      pace 98
+      style "analytical synthesis"
+      direction "Explain the hierarchy of evidence in plain language."
+      gain -1dB
+      breath false
+      emphasis "different kind of evidence"
+      text """
+      Each early case rests on a different kind of evidence. Steven Hicks was identified from recovered fragments and historical records. Steven Tuomi remains an attribution without recovered remains. James Doxtator and Richard Guerrero were connected through confession, photographs, witnesses, and missing-person details. Anthony Sears was identified forensically.
+      """
+    }
+    pause 900ms
+    say narrator {
+      emotion neutral
+      intensity 0.44
+      pace 96
+      style "analytical synthesis"
+      direction "Make the investigative principle explicit without sounding academic."
+      gain -1dB
+      breath false
+      emphasis "corroboration"
+      text """
+      A confession can open a case. Corroboration determines what the record can responsibly say.
+      """
+    }
+    pause 900ms
+    say narrator {
+      emotion melancholy
+      intensity 0.50
+      pace 90
+      style "analytical synthesis"
+      direction "Name the human cost of fragmented records; no blame beyond the evidence."
+      gain -1dB
+      breath false
+      emphasis "separate files"
+      text """
+      Before nineteen ninety-one, these were separate files, separate cities, and separate families waiting for news. The pattern existed only after the damage could no longer be prevented.
+      """
+    }
+    mark evidence-bed-end
+    pause 1200ms
+    music stop inquiry {
+      fade_out 1400ms
+    }
+  }
+
+  scene coda "The Silence Was a Record" {
+    music play coda {
+      gain -28dB
+      fade_in 1000ms
+      duck -8dB
+      duck_attack 180ms
+      duck_release 700ms
+    }
+    say narrator {
+      emotion melancholy
+      intensity 0.48
+      pace 90
+      style "documentary close"
+      direction "Return to the title with restraint and clarity."
+      gain -1dB
+      breath false
+      emphasis "silence"
+      text """
+      The nine-year silence was never truly silent.
+      """
+    }
+    pause 800ms
+    say narrator {
+      emotion neutral
+      intensity 0.44
+      pace 92
+      style "documentary close"
+      direction "Center the traces left by victims and families."
+      gain -1dB
+      breath false
+      emphasis "missing-person reports"
+      text """
+      There were missing-person reports, newspaper notices, photographs, witnesses, dental charts, and families repeating names.
+      """
+    }
+    pause 900ms
+    say narrator {
+      emotion melancholy
+      intensity 0.52
+      pace 86
+      style "documentary close"
+      direction "Final thesis, intimate and unresolved, no dramatic lift."
+      gain -1dB
+      breath false
+      emphasis "listen"
+      text """
+      The mystery was not whether those lives mattered. It was why the record could not yet listen to them together.
+      """
+    }
+    pause 1400ms
+    music stop coda {
+      fade_out 1800ms
+    }
+  }
+
+  scene sources "Sources" {
+    music play signature {
+      gain -34dB
+      fade_in 700ms
+      duck -8dB
+      duck_attack 180ms
+      duck_release 650ms
+    }
+    say narrator using narrator-default {
+      text """
+      Sources include the Wisconsin amended criminal complaint, FBI case files and laboratory history, contemporary Associated Press reporting, and public missing-person records. Full citations and archival provenance accompany the production script.
+      """
+    }
+    pause 700ms
+    say narrator using narrator-default {
+      text """
+      Narration, score, and environmental sound were generated locally. The emergency call was not recreated with an artificial voice.
+      """
+    }
+    pause 1200ms
+    wait 1600ms
+    music stop signature {
+      fade_out 1500ms
+    }
+  }
+}

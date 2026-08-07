@@ -1,0 +1,81 @@
+models:
+  planner_url: http://127.0.0.1:8080/v1/chat/completions
+  planner_model: manual-editorial-plan
+
+  tts_backend: voxcpm2
+  tts_python: .venvs/voxcpm2/Scripts/python.exe
+  tts_model: models/VoxCPM2
+  tts_reference_audio: null
+  tts_reference_text: null
+  tts_enable_time_stretch: false
+  tts_min_time_stretch: 0.95
+  tts_takes_per_beat: 3
+  tts_batch_size: 1
+  tts_cfg_value: 2.0
+  tts_inference_steps: 24
+  tts_reference_audition_takes: 8
+  sfx_backend: stable_audio_3
+  sfx_python: .venvs/stable-audio-3/Scripts/python.exe
+  sfx_model: models/Stable-Audio-3-Medium
+  sfx_steps: 8
+  sfx_cfg_scale: 1.0
+  sfx_sigma_shift: 5.0
+  sfx_hero_takes: 1
+  sfx_other_takes: 3
+  sfx_min_semantic_score: 0.15
+  sfx_min_semantic_margin: 0.08
+
+  bgm_backend: stable_audio_3
+  music_python: .venvs/stable-audio-3/Scripts/python.exe
+  music_model: models/Stable-Audio-3-Medium
+  music_takes_per_group: 6
+  music_steps: 8
+  music_cfg_scale: 1.0
+  music_min_semantic_margin: 0.0
+  music_identity_groups: []
+
+  acestep_python: .venvs/acestep/Scripts/python.exe
+  acestep_root: vendor/ACE-Step-1.5
+  acestep_model: acestep-v15-xl-sft
+  acestep_lm: acestep-5Hz-lm-1.7B
+  acestep_steps: 50
+  acestep_group_render: true
+  acestep_takes_per_group: 3
+  acestep_guidance_scale: 7.0
+  acestep_shift: 1.0
+  acestep_offload_to_cpu: true
+  acestep_offload_dit_to_cpu: true
+
+  aligner_python: .venvs/aligner/Scripts/python.exe
+  aligner_model: models/large-v3
+  audio_selector_python: .venvs/stable-audio-3/Scripts/python.exe
+  audio_selector_model: models/clap-htsat-unfused
+  offline: true
+  voice_assets_dir: null
+  sfx_assets_dir: null
+  bgm_assets_dir: null
+
+audio:
+  sample_rate: 48000
+  target_lufs: -16.8
+  true_peak_dbtp: -2.0
+  lra: 7
+  voice_target_dbfs: -20
+  duck_threshold_dbfs: -42
+  duck_reduction_db: -8
+  duck_attack_ms: 180
+  duck_release_ms: 650
+  sfx_headroom_db: -3
+  bgm_highpass_hz: 32
+  bgm_bass_cut_db: -2
+  bgm_presence_db: 1.2
+  bgm_default_width: 1.3
+  sfx_default_width: 1.2
+  bgm_gain_offset_db: 0
+  bgm_min_side_db: -7
+  bgm_max_side_db: -6
+  sfx_min_side_db: -8
+
+seed: 20260702
+ffmpeg: ffmpeg
+ffprobe: ffprobe
