@@ -51,7 +51,7 @@ The current demo uses investigative documentary material. It demonstrates one ge
 
 | Production | Runtime | Details | Audio |
 | --- | ---: | --- | --- |
-| **The Oak Beach Call** | 5:48 | Lossless mono PCM at 24 kHz and 16-bit; measured at -19.04 LUFS and -1.16 dBTP. Includes a clearly introduced excerpt from the public 911 recording. [Script](./productions/gilgo-shannan/gilgo-shannan.ot) · [Sources](./productions/gilgo-shannan/sources.md) | [Listen](https://jorgeflmendes.github.io/opentales/demos.html) |
+| **The Oak Beach Call** | 5:48 | Lossless mono PCM at 24 kHz and 16-bit; measured at -19.04 LUFS and -1.16 dBTP. Includes a clearly introduced excerpt from the public 911 recording. [Script](./productions/gilgo-shannan/gilgo-shannan.ot) · [Sources](./productions/gilgo-shannan/sources.md) | <video src="https://github.com/user-attachments/assets/f09d483e-fbc6-4b6b-b2fb-c3a0a634c9d1" controls></video> |
 
 The demo audio and documented archival excerpt retain their respective third-party terms and are not covered by this repository's MIT license.
 
