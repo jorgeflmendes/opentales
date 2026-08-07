@@ -49,10 +49,22 @@ OpenTales does not edit video or replace a non-linear video editor. It creates t
 
 The current demos both use investigative documentary material. They demonstrate one genre supported by the engine, not a restriction of the language or rendering pipeline.
 
-| Production | Runtime | Details | Audio |
+| Production | Runtime | Details | Download |
 | --- | ---: | --- | --- |
-| **The Oak Beach Call** | 5:48 | Lossless mono PCM at 24 kHz and 16-bit; measured at -19.04 LUFS and -1.16 dBTP. Includes a clearly introduced excerpt from the public 911 recording. [Script](./productions/gilgo-shannan/gilgo-shannan.ot) · [Sources](./productions/gilgo-shannan/sources.md) | [Listen to the WAV](./demo/gilgo-shannan-demo.wav) |
-| **The Nine-Year Silence** | 5:58 | Lossless mono PCM at 24 kHz and 16-bit; production master measured at -16.81 LUFS with 4.5% narration WER. Includes a clearly dated emergency-call excerpt used as a later prologue. [Script](./productions/dahmer-early/dahmer-early.ot) · [Sources](./productions/dahmer-early/sources.md) | [Listen to the WAV](./demo/dahmer-early-demo.wav) |
+| **The Oak Beach Call** | 5:48 | Lossless mono PCM at 24 kHz and 16-bit; measured at -19.04 LUFS and -1.16 dBTP. Includes a clearly introduced excerpt from the public 911 recording. [Script](./productions/gilgo-shannan/gilgo-shannan.ot) · [Sources](./productions/gilgo-shannan/sources.md) | [Lossless WAV](./demo/gilgo-shannan-demo.wav) |
+| **The Nine-Year Silence** | 5:58 | Lossless mono PCM at 24 kHz and 16-bit; production master measured at -16.81 LUFS with 4.5% narration WER. Includes a clearly dated emergency-call excerpt used as a later prologue. [Script](./productions/dahmer-early/dahmer-early.ot) · [Sources](./productions/dahmer-early/sources.md) | [Lossless WAV](./demo/dahmer-early-demo.wav) |
+
+### Listen in GitHub
+
+The GitHub players start muted. Select the volume control once, then use the usual play and seek controls.
+
+#### The Oak Beach Call
+
+<video src="https://github.com/user-attachments/assets/f09d483e-fbc6-4b6b-b2fb-c3a0a634c9d1" controls></video>
+
+#### The Nine-Year Silence
+
+<video src="https://github.com/user-attachments/assets/aefd5d30-0e90-4460-855f-53be589e218c" controls></video>
 
 The demo audio and documented archival excerpts retain their respective third-party terms and are not covered by this repository's MIT license.
 
