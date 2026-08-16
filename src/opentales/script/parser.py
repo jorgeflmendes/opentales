@@ -117,7 +117,6 @@ EMOTIONS = {
 }
 HEADER_DELIMITER = "---"
 HEADER_FIELDS = {
-    "opentales",
     "title",
     "language",
     "synopsis",
@@ -259,8 +258,6 @@ class ScreenplayParser:
             raise ParseError(
                 f"front matter has unknown field(s): {', '.join(unknown_fields)}", _token(1)
             )
-        if "opentales" in self.header and self.header["opentales"] != 2:
-            raise ParseError("opentales must be version 2", _token(1))
         for key in ("title", "language", "synopsis"):
             if key not in self.header:
                 raise ParseError(f"front matter is missing {key!r}", _token(1))

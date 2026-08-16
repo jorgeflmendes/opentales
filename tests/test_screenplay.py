@@ -131,7 +131,7 @@ I remember the silence.
     "front_matter, message",
     [
         ("unexpected: value", "unknown field"),
-        ("opentales: 1", "must be version 2"),
+        ("opentales: 1", "unknown field"),
         ("title: First\ntitle: Second", "duplicate front-matter key"),
     ],
 )

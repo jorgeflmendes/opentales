@@ -9,7 +9,6 @@ from opentales.audit import audit_script, format_audit_report
 def _source(asset: Path, *, digest: str | None = None) -> str:
     digest = digest or hashlib.sha256(asset.read_bytes()).hexdigest()
     return f"""---
-opentales: 2
 title: Audit production
 language: en-US
 synopsis: Audit test.

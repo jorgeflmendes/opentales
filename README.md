@@ -71,7 +71,6 @@ OpenTales Script keeps reusable declarations in a small front matter block, then
 
 ```opentales
 ---
-opentales: 2
 title: Why Satellites Do Not Fall
 language: en-US
 synopsis: A concise explanation of orbital motion.

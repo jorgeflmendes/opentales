@@ -14,7 +14,6 @@ An `.ot` file starts with small YAML front matter for reusable declarations. The
 
 ```opentales
 ---
-opentales: 2
 title: Why Satellites Do Not Fall
 language: en-US
 synopsis: A concise explanation of orbital motion.
@@ -47,11 +46,10 @@ The complete, runnable version is [examples/orbital-explainer.ot](../examples/or
 
 `title`, `language`, `synopsis`, and exactly one `narrator` are required. A string is the concise form of a voice or generated asset declaration. A mapping exposes the full audited contract when needed.
 
-`opentales: 2` is optional but recommended. It identifies this screenplay grammar and lets a future incompatible grammar fail clearly instead of being guessed. Unknown front-matter fields and duplicate YAML keys are rejected.
+The opening `---` identifies the screenplay format. Unknown front-matter fields and duplicate YAML keys are rejected.
 
 ```opentales
 ---
-opentales: 2
 title: Signal at Dawn
 language: en-US
 synopsis: A short audio-first documentary.

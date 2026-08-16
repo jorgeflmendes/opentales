@@ -18,7 +18,6 @@ def test_check_with_judge_flag(tmp_path: Path) -> None:
     script_file = tmp_path / "valid.ot"
     script_file.write_text(
         """---
-opentales: 2
 title: Valid
 language: en-US
 synopsis: A valid script.
