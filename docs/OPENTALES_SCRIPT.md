@@ -1,6 +1,6 @@
 # OpenTales Script
 
-OpenTales is an imperative language for transforming a script into a reproducible audio timeline. It can describe a standalone podcast or audio story, as well as the voice, music, and effects track for video narration. There are no genre or directorial defaults: the compiler rejects missing fields, unhashed assets, and unknown commands.
+OpenTales Script is a compact screenplay language for reproducible narrative audio. It can drive podcasts, audio fiction, narrated video, explainers, tutorials, and any production where voice, score, sound, and timing need to remain reviewable.
 
 ```powershell
 OpenTales check show.ot
@@ -8,419 +8,184 @@ OpenTales compile show.ot -o build/show.plan.json --ir build/show.ir.json
 OpenTales build show.ot -o runs/show -c configs/production.yaml
 ```
 
-## Structure
+## Quick start
 
-An `.ot` file has two top-level blocks. `production` declares metadata, voices, reusable assets, presets, and macros. `timeline` applies those declarations in ordered scenes. Keeping declarations separate from execution makes assets auditable and prevents their position in the file from changing render timing.
-
-```opentales
-production {
-  title "Why Satellites Do Not Fall"
-  language "en-US"
-  synopsis "An accessible explanation of orbital motion."
-  seed 20260802
-
-  narrator narrator {
-    persona "A clear, curious science narrator with a conversational delivery."
-    voice_seed 4815162342
-    voice_pitch_hz 105
-  }
-
-  actor guest {
-    persona "An enthusiastic aerospace engineer speaking naturally."
-  }
-
-  music theme generate {
-    prompt "Light electronic pulse with a sense of scale and forward motion."
-    negative "vocals, distortion, reversed audio"
-    intensity 0.25
-    bpm 68
-    key "D minor"
-    brightness 0.35
-    width 1.2
-  }
-}
-
-timeline {
-  scene opening "Opening" {
-    say narrator {
-      emotion wonder
-      intensity 0.45
-      pace 118
-      style "accessible science explainer"
-      direction "Make the apparent contradiction intuitive and inviting."
-      gain 0dB
-      breath false
-      emphasis "always falling"
-      text """
-      A satellite is always falling toward Earth. It simply keeps missing the ground.
-      """
-    }
-  }
-}
-```
-
-`production` is the canonical root keyword. `podcast` remains accepted as a legacy alias and compiles to the same plan, so existing `.ot` productions do not need to migrate immediately.
-
-## Creative Direction Boundary
-
-Genre and editorial intent belong in the `.ot` production, not in engine configuration or worker defaults. This keeps the renderer reusable across formats and makes the creative contract reviewable:
-
-- `narrator persona` and optional voice-reference fields define the recurring voice identity;
-- delivery presets and `say` blocks define emotion, intensity, pace, style, direction, gain, breath, and emphasis;
-- music and SFX declarations define positive and negative prompts, intensity, tempo, key, space, and perspective;
-- the runtime configuration selects models, resource limits, DSP targets, and execution behavior without imposing a genre.
-
-The checked-in true-crime productions therefore retain their restrained investigative direction inside their own `.ot` files. A comedy, horror story, technology show, or video voice-over should declare a different persona and delivery vocabulary without changing the engine configuration.
-
-`voice_seed` anchors the narrator's vocal identity. In voice design backends, all lines reuse the same global seed variant; in VoxCPM2, the seed creates a canonical reference once, and that reference is cloned throughout the production. Changing the seed creates a new identity; keeping the seed makes the identity reproducible. `voice_pitch_hz` guides the choice of reference toward the desired register, without applying pitch shifting to the audio.
-
-The `seed` at the `production` level is the reproducible root for all generation. Each `music ... generate` or `sfx ... generate` asset can also declare its own `seed`. Without an override, the renderer derives a stable seed from the asset type and ID; adding or reordering other scenes does not change the result. The seed alone does not guarantee quality: `reference`, `reference_text`, and `reference_sha256` lock a curated and verifiable vocal reference. All three fields must be declared together.
-
-Seeds make decisions reproducible on the same model stack, revisions, and hardware; third-party CUDA operations may prevent strict binary equality between different machines.
-
-TTS time-stretching is disabled by default. `pace` participates in the selection among takes, but the renderer does not compress or stretch the synthesized voice, avoiding metallic artifacts. Projects willing to accept that compromise can explicitly enable it in the configuration.
-
-A `file` asset requires the real SHA-256 digest. Asset and voice-reference paths must resolve inside the directory containing the `.ot` file; parent traversal and external absolute paths are rejected. `generate` requires the same creative parameters but does not accept `sha256`. Thus, the decision between reusing and generating is never implicit.
-
-## Actors and Multi-Voice
-
-The `production` block requires exactly one `narrator` and supports any number of `actor` declarations for dialogue, interviews, reenactments, or character voices:
+An `.ot` file starts with small YAML front matter for reusable declarations. The rest reads like a screenplay: scene headings, speaker headings, prose, and bracketed cues.
 
 ```opentales
-production {
-  ...
-  narrator narrator {
-    persona "Restrained investigative narrator."
-  }
-  
-  actor suspect {
-    persona "A nervous and evasive voice."
-    reference "suspect-reference.wav"
-    reference_text "I don't know what you're talking about."
-    reference_sha256 "<64-character lowercase SHA-256>"
-  }
-}
+---
+opentales: 2
+title: Why Satellites Do Not Fall
+language: en-US
+synopsis: A concise explanation of orbital motion.
+narrator: A clear, curious science narrator.
+music:
+  orbit: Light electronic pulse with a sense of scale and forward motion.
+sounds:
+  night-air: Quiet high-altitude wind and a distant city bed.
+---
+
+# The falling orbit
+
+[region night-air: use=sfx:night-air, very low, fade in 2s]
+[music orbit: low, fade in 2s, duck narration]
+
+NARRATOR (wonder, measured)
+A satellite is always falling toward Earth. It simply keeps missing the ground.
+
+[pause 900ms]
+
+NARRATOR (intimate)
+Gravity pulls it inward while its speed carries it forward. The curve of that motion is an orbit.
+
+[stop music orbit: fade out 1200ms]
 ```
 
-An `actor` can define a `persona` for TTS prompting and an optional, verified voice-cloning reference. As with the narrator, `reference`, `reference_text`, and `reference_sha256` must be declared together. Target that actor with the `say` instruction:
+The complete, runnable version is [examples/orbital-explainer.ot](../examples/orbital-explainer.ot).
+
+## Front matter
+
+`title`, `language`, `synopsis`, and exactly one `narrator` are required. A string is the concise form of a voice or generated asset declaration. A mapping exposes the full audited contract when needed.
+
+`opentales: 2` is optional but recommended. It identifies this screenplay grammar and lets a future incompatible grammar fail clearly instead of being guessed. Unknown front-matter fields and duplicate YAML keys are rejected.
 
 ```opentales
-say suspect {
-  emotion fear
-  intensity 0.6
-  pace 120
-  style "interrogation tape"
-  direction "Answer quickly, then hesitate before the final phrase."
-  gain -2dB
-  breath false
-  emphasis "don't know"
-  text """
-  I don't know what you're talking about.
-  """
-}
+---
+opentales: 2
+title: Signal at Dawn
+language: en-US
+synopsis: A short audio-first documentary.
+seed: 20260816
+narrator:
+  persona: A restrained and precise documentary narrator.
+  voice_seed: 4815162342
+actors:
+  engineer:
+    persona: An enthusiastic aerospace engineer speaking naturally.
+presets:
+  careful:
+    emotion: neutral
+    intensity: 0.25
+    pace: 98
+    style: restrained documentary
+    direction: Deliver each fact precisely.
+    gain: 0dB
+    breath: false
+    emphasis: ""
+music:
+  theme:
+    prompt: Sparse piano and soft tape texture.
+    negative: vocals, distortion, trailer music
+    intensity: 0.25
+    bpm: 68
+    key: D minor
+    brightness: 0.35
+    width: 1.2
+sounds:
+  room:
+    prompt: Quiet archival room tone.
+    negative: speech, music
+    duration: 12s
+sources:
+  public-call:
+    file: assets/public-call.wav
+    sha256: <64-character lowercase SHA-256>
+    speaker: Public caller
+    kind: emergency_call
+    source_url: https://example.org/public-call
+    title: Verified public call
+    license: Public record used for reporting.
+    verification: Matched against the official transcript.
+    transcript: The verified words in the source recording.
+---
 ```
 
-`say` uses the same contract for narrators and actors. Backend capabilities differ: Voice Design consumes persona, emotion, intensity, pace, style, direction, breath, and emphasis; Custom Voice consumes persona, emotion, intensity, pace, style, and direction; Voice Clone and VoxCPM2 primarily preserve the reference identity and honor pace and pauses. Free-form performance direction remains in the production plan when a cloning backend cannot consume it directly.
+`music` and `sounds` declare generated music and SFX. Their short string forms supply only `prompt`; OpenTales fills in conservative generation defaults. The detailed form accepts the same fields as above plus an optional `seed`. A local music or sound file uses `file` and must additionally specify its SHA-256 and every generation field. Source audio is always local, hashed, and accompanied by provenance, licence, verification, and transcript metadata.
 
-## Commands
+The `seed` is the reproducible root for generated assets. An asset-specific `seed` overrides it. Voice references are supported by adding `reference`, `reference_text`, and `reference_sha256` together to the narrator or an actor; reference paths, like all asset paths, must remain inside the production directory.
 
-### Canonical Timeline Syntax
+The narrator additionally accepts `voice_seed` and `voice_pitch_hz`. Voice and actor mappings otherwise accept only `persona` and the complete three-field reference set; this prevents a misspelled voice setting from being ignored. Generated music accepts `prompt`, `negative`, `intensity`, `bpm`, `key`, `brightness`, `width`, and optional `seed`; generated SFX accepts `prompt`, `negative`, `duration`, and optional `seed`. File-backed music and SFX also require `sha256` and the same non-optional creative fields.
 
-| Construct | Canonical form | Purpose |
-| --- | --- | --- |
-| Speech | `say <speaker> [using <preset>] { ... text "..." }` | Render narration or dialogue with explicit delivery direction |
-| Performance pause | `pause <duration>` | Attach silence to the preceding or following spoken beat |
-| Timeline wait | `wait <duration>` | Advance the scene before or after its spoken section |
-| Marker | `mark <id>` | Record a word boundary for aligned regions and transitions |
-| Music | `music play <asset> { ... }` / `music stop <asset> { ... }` | Start and stop scene-level music explicitly |
-| Sound effect | `sfx play <asset> as <instance> { ... }` | Place a uniquely named effect against a text anchor |
-| Source audio | `audio play <asset> as <instance> { ... }` | Place a reusable licensed recording against a text anchor |
-| Region | `region <id> use <kind> <asset> from <marker> to <marker> { ... }` | Span music or ambience across aligned boundaries |
-| Transition | `transition <region> to <region> { ... }` | Crossfade adjacent regions around their shared marker |
-| Macro insertion | `insert <macro>` | Expand a macro declared inside `production` |
+`actors` declares actor voices directly. `music`, `sounds`, and `sources` are the only asset declaration groups; their names make the asset type explicit at the top of every production.
 
-Blocks do not use commas or semicolons. `//` starts a line comment. Quoted strings suit short values; triple-quoted strings suit narration and other multiline text.
+## Scenes, voices, and direction
 
-The canonical `say` form keeps `text` inside the instruction block. The earlier `say narrator { ... } "text"` form remains accepted for compatibility but should not be used in new productions.
-
-`say` requires full vocal direction:
+`# A scene title` starts a scene and creates its stable ID from the title (`# The falling orbit` becomes `the-falling-orbit`). Speaker headings are uppercase. The heading maps to the lower-case, hyphenated voice name, so `DR MORALES` uses an `actors: dr-morales:` declaration.
 
 ```opentales
-say narrator {
-  emotion suspense
-  intensity 0.3
-  pace 106
-  style "restrained documentary"
-  direction "Understate the fact; do not perform it."
-  gain 0dB
-  breath false
-  emphasis "eleven thirty|handcuff"
-  text """
-  At eleven thirty, a handcuff hung from one wrist.
-  """
-}
+# Launch window
+
+NARRATOR (suspense, slow)
+The room had been silent for eleven minutes.
+
+ENGINEER (@careful)
+The telemetry was still arriving.
 ```
 
-### Delivery Presets
+Delivery labels are intentionally small:
 
-To avoid repeating large property blocks, you can declare a global `preset` and use it with `say narrator using <preset>`:
+| Modifier | Meaning |
+| --- | --- |
+| `neutral`, `intimate`, `suspense`, `fear`, `urgency`, `melancholy`, `anger`, `relief`, `wonder` | Emotion |
+| `slow`, `measured`, `quick` | 88, 100, or 128 words per minute |
+| `quiet` | Reduce the line by 3 dB |
+| `@preset` | Use a front-matter delivery preset |
+| `field=value` | Override a delivery field such as `pace=116` or `emphasis=gravity` |
+
+Without a preset, the omitted delivery fields receive explicit safe defaults. A preset supplies the complete delivery contract, and the other modifiers override it.
+
+The complete delivery contract is `emotion`, `intensity`, `pace`, `style`, `direction`, `gain`, `breath`, and `emphasis`. `field=value` uses these exact names (hyphens are accepted in place of underscores). `intensity` is 0 to 1, `pace` is 70 to 220 words per minute, `gain` uses dB, `breath` is `true` or `false`, and multiple emphasis phrases are separated with `|`.
+
+## Cues
+
+Every bracketed cue lowers to the compiler AST and is validated by the same semantic and timing checks as the rest of the pipeline.
+
+| Cue | Purpose |
+| --- | --- |
+| `[pause 900ms]` | Silence attached to the surrounding spoken beat |
+| `[wait 2s]` | Timeline time before or after narration |
+| `[mark pivot]` | A word-aligned marker; `[mark pivot: offset=150ms]` adds an offset |
+| `[music theme: low, fade in 1s, duck narration]` | Start the one scene-level music cue |
+| `[stop music theme: fade out 1200ms]` | Stop that music cue |
+| `[sound door: as opening-door, placement=after]` | Place generated SFX |
+| `[audio public-call: as opening-call, pre=250ms, mode=blocking]` | Place a licensed source recording |
+| `[region rain: use=sfx:rain, very low, loop]` | Span a music or SFX region across the whole scene |
+| `[region score: use=music:theme, from_marker=begin, to_marker=end]` | An explicitly named music or SFX region |
+| `[transition first-region to second-region: at=pivot, duration=2s, curve=equal_power]` | Crossfade contiguous regions |
+| `[use prelude]` | Expand a declared macro |
+| `[repeat 3 pause 250ms]` | Expand one cue between 1 and 100 times |
+
+`region` always names both its stable region ID and its source through `use=music:<asset>` or `use=sfx:<asset>`. Without explicit boundaries, it spans the current scene using compiler-added private start and end markers. Use named `[mark ...]` cues with `from_marker` and `to_marker` when the range should begin or end inside a scene.
+
+For music, `very low`, `low`, `under`, `present`, and `foreground` select gain levels. `fade in <duration>`, `fade out <duration>`, `loop`, `duck narration`, and `duck off` are available where they make sense. Any complete advanced property can be written as `field=value`:
 
 ```opentales
-production {
-  ...
-  preset factual-read {
-    emotion neutral
-    intensity 0.1
-    pace 108
-    style documentary
-    direction "Read calmly and precisely."
-    gain 0dB
-    breath false
-    emphasis ""
-  }
-}
-
-timeline {
-  scene opening "Opening" {
-    say narrator using factual-read {
-      text """
-      The file was still open.
-      """
-    }
-  }
-}
+[region moving-score: use=music:theme, from_marker=launch-start, to_marker=launch-end, fit=loop, gain=-28dB, gain_to=-18dB, automation_duration=4s, pan=-1, pan_to=1, width=1.2, role=ambience, effect=muffled, reverb=0.4, lfo_type=sine, lfo_freq=2.5, lfo_depth=0.3]
 ```
 
-Any property in the `say` command temporarily overrides what is in the preset.
+The cue itself must remain on one line. A music cue accepts `gain`, `fade_in`, `duck`, `duck_attack`, and `duck_release`; a stop cue accepts `fade_out`. `region` accepts `use=music:<asset>` or `use=sfx:<asset>`. Region fields are `fit`, `gain`, `fade_in`, `fade_out`, `curve`, `pan`, `width`, `role`, `duck`, `from_marker`, `to_marker`, and optional `from_offset`, `to_offset`, `duck_attack`, `duck_release`, `automation_duration`, `pan_to`, `gain_to`, `effect`, `reverb`, `lfo_freq`, `lfo_depth`, and `lfo_type`. If ducking is enabled, `duck_attack` and `duck_release` are required; the concise defaults include them. With `duck=off`, omit both.
 
-`pause` belongs to the narrator's interpretation. `wait` advances the master timeline. This distinction prevents an SFX from cutting a sentence:
+For `sound`, the advanced fields are `gain`, `pan`, `role`, `width`, `perspective`, `placement`, `anchor`, `occurrence`, `offset`, `mode`, `effect`, `reverb`, `automation_duration`, `pan_to`, `gain_to`, `lfo_freq`, `lfo_depth`, and `lfo_type`. For `audio`, they are `gain`, `pre`, `post`, `mode`, `anchor`, `occurrence`, `offset`, `effect`, and `reverb`. The short forms provide the required defaults; provide an explicit `anchor` when the automatic nearest narration text is not the intended location.
+
+## Macros and comments
+
+Macros appear before the first scene and contain indented cues. They expand at parse time, so unique marker, region, and cue IDs should not be reused through a repeated macro.
 
 ```opentales
-pause 900ms
-wait 2s
+macro title-card:
+  [wait 1s]
+  [music theme: low, fade in 1s]
+
+# Opening
+[use title-card]
+NARRATOR
+The file was still open.
 ```
 
-Music:
-
-```opentales
-music play theme {
-  gain -26dB
-  fade_in 700ms
-  duck -8dB
-  duck_attack 180ms
-  duck_release 650ms
-}
-wait 12s
-music stop theme {
-  fade_out 1200ms
-}
-```
-
-Each `music play` must have an explicit `music stop` in the same scene. To change music, you create a new scene with an explicit ID; the compiler never splits scenes.
-
-SFX:
-
-```opentales
-sfx play door as opening-door {
-  gain -20dB
-  pan 0
-  role hero
-  width 1.1
-  perspective "close interior"
-  placement after
-  anchor "apartment door opened."
-  occurrence 1
-  offset 0ms
-}
-```
-
-`placement under` anchors to the beginning of the next read; `placement after` anchors to the end of the previous read. SFX are always overlays, so `mode overlay` is optional and retained only for compatibility. To leave space for them, write a `pause` or a `wait`.
-
-External source audio:
-
-```opentales
-audio play public-call as opening-call {
-  gain -23dB
-  pre 250ms
-  post 500ms
-  mode blocking
-  anchor "Listen to the answer."
-  occurrence 1
-  offset 0ms
-}
-```
-
-The corresponding asset requires a file, hash, source, legal/license basis, verification, and transcript. `blocking` opens space in the voice; `overlay` does not alter narration duration. The `as` identifier makes each placement unique, allowing the same source asset to be used more than once. Omitting `as` remains compatible for a source used exactly once.
-
-`audio play` also supports DSP effects like `effect` (e.g. `telephone`, `radio`, `muffled`) and `reverb` (0.0 to 1.0) directly in the block to match the acoustic character of a source recording.
-
-### Dynamic Effects and Automation (Fades, Panning & LFO)
-
-You can manipulate music and SFX regions over time. OpenTales supports linear interpolation (`pan_to` and `gain_to`), acoustic effects (`reverb` and `effect`), and Low-Frequency Oscillator (LFO) gain modulation for dynamic movement. External `audio play` instructions support `effect` and `reverb`.
-
-```opentales
-    region chase-bed use music action-theme from start to end {
-      fit loop
-      gain -28dB
-      gain_to -12dB           // Automation: rise to -12dB
-      automation_duration 4s  // Pan/gain sweep duration (default: region size)
-      pan -1                  // Start on the left
-      pan_to 1                // Move right over 4s
-      width 1.2
-      role ambience
-      effect muffled          // Low-pass filter to sound muffled
-      reverb 0.5              // Add heavy room echoes
-      // LFO tremolo modulation
-      lfo_type sine           // Options: sine, square, triangle, saw
-      lfo_freq 2.5            // Speed in Hz
-      lfo_depth 0.8           // Intensity of the modulation (0.0 to 1.0)
-    }
-```
-
-The LFO properties (`lfo_freq`, `lfo_depth`, `lfo_type`) can also be applied directly to `sfx play` instructions to give static sound effects rhythmic movement.
-
-### Macros
-
-You can group repetitive instructions in a `macro` declaration inside `production` and insert them in a scene with `insert`. Macros are expanded during parsing and do not introduce runtime behavior.
-
-```opentales
-production {
-  ...
-
-  macro theme-in {
-    music play theme {
-      gain -26dB
-      fade_in 700ms
-      duck -8dB
-      duck_attack 180ms
-      duck_release 650ms
-    }
-  }
-
-  macro theme-out {
-    music stop theme {
-      fade_out 1200ms
-    }
-  }
-}
-
-timeline {
-  scene opening "Opening" {
-    insert theme-in
-    wait 2s
-    say narrator using factual-read {
-      text """
-      The file was still open.
-      """
-    }
-    insert theme-out
-  }
-}
-```
-
-Each `insert` clones the macro's instructions at that position. Do not put globally unique marker, region, or SFX instance IDs in a macro that will be inserted more than once.
+Use `//` for a full-line comment in the screenplay body. YAML comments remain available in front matter.
 
 ## Guarantees
 
-- A single narrator voice per production;
-- Unique scene and SFX instance IDs;
-- No automatic insertion of intros, pauses, music, SFX, or external audio;
-- No silent correction of hashes, units, or unknown values;
-- AST, IR, and plan are validated before any model runs.
+The compiler still requires one narrator, validated asset hashes, complete source provenance, unique markers and cue IDs, non-empty scenes, valid units, and meaningful region and transition topology. It resolves markers only after word-level voice alignment, so regions remain attached to real narration rather than guessed timestamps.
 
-## Markers and Regions
-
-Markers are text boundaries, not timestamps. The compiler saves the word index and the renderer resolves the exact time after aligning the real voice. Minor ASR insertions, omissions, or substitutions are handled by sequence alignment.
-
-```opentales
-mark investigation-start
-
-say narrator {
-  emotion suspense
-  intensity 0.3
-  pace 106
-  style "restrained documentary"
-  direction "Maintain factual tension."
-  gain 0dB
-  breath false
-  emphasis ""
-  text """
-  The officers entered the corridor.
-  """
-}
-
-mark investigation-end
-
-region corridor-score use music tension from investigation-start to investigation-end {
-  fit loop
-  gain -27dB
-  fade_in 1200ms
-  fade_out 1800ms
-  curve equal_power
-  pan 0
-  width 1.2
-  role ambience
-  duck -8dB
-  duck_attack 180ms
-  duck_release 650ms
-}
-```
-
-The same command works with `music` and `sfx`; there are no separate timeline implementations per type:
-
-```opentales
-region window-rain use sfx rain from investigation-start to investigation-end {
-  fit loop
-  gain -31dB
-  fade_in 2s
-  fade_out 2s
-  curve s_curve
-  pan 0.2
-  width 1.4
-  role ambience
-  duck off
-}
-```
-
-`region <id> use <kind> <asset> from <marker> to <marker>` is the canonical form. It gives every timeline object an explicit stable ID and uses the same grammar for music and SFX. `from_offset` and `to_offset` are optional and accept positive or negative values in `ms` or `s`.
-
-Earlier scripts may use `clip`, `underscore`, or `ambience`. These remain parser-compatible aliases and lower to the same region primitive, but new productions should use `region` so IDs and asset kinds remain explicit.
-
-Adaptation modes are explicit:
-
-- `loop`: repeats the source with an internal crossfade;
-- `trim`: cuts a sufficiently long source and fails if it is short;
-- `stretch`: adjusts the duration without repeating.
-
-`curve` accepts `linear`, `equal_power`, and `s_curve`. To skip sidechain compression, use `duck off`; in this case `duck_attack` and `duck_release` should not be declared. When `duck` has a dB value, both are required.
-
-## Transitions
-
-Two contiguous regions can gradually crossfade around a marker:
-
-```opentales
-transition corridor-score to evidence-score {
-  at evidence-found
-  duration 2500ms
-  curve equal_power  // Options: linear, equal_power, s_curve
-}
-```
-
-The transition extends half the duration to each side of the marker. The compiler requires that the marker ends the first region and starts the second, prevents more than one entry/exit per region, and the renderer rejects transitions longer than the adjacent clips.
-
-## Failsafes
-
-The build stops before mixing if it encounters:
-
-- Nonexistent, duplicate, or out-of-narration markers;
-- Empty or inverted ranges;
-- Repeated region IDs, even in another scene;
-- Fade longer than the resolved duration;
-- `trim` with a short source;
-- Ambiguous transition, disconnected from regions, or too long;
-- Incorrect hash or missing asset;
-- Unknown value, unit, property, or curve.
-
-## Compatibility Constructs
-
-`repeat`, `clip`, `underscore`, and `ambience` remain supported for existing scripts, but they are not canonical syntax. `repeat` performs literal compile-time expansion, accepts counts from 1 to 100, and does not interpolate IDs. Repeating markers, regions, or named cue instances would therefore create duplicates and fail validation. Prefer explicit timeline instructions and canonical `region` declarations in new productions.
+OpenTales accepts only the screenplay grammar documented here. This keeps every production readable, removes ambiguous aliases, and gives the compiler one auditable syntax surface.

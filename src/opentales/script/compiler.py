@@ -5,7 +5,6 @@ from pathlib import Path
 from typing import Any
 
 from ..models import ProductionPlan
-from .lexer import LexError
 from .parser import ParseError, parse_program
 from .semantic import ScriptCompileError, SemanticChecker
 from .targets.plan_target import PlanEmitter
@@ -23,8 +22,6 @@ def compile_script(source: str, *, source_path: Path = Path("script.ot")) -> Com
 
     try:
         program = parse_program(source, source_path)
-    except LexError as error:
-        raise ScriptCompileError(error.message, Span(error.line, error.column)) from error
     except ParseError as error:
         raise ScriptCompileError(error.message, Span(error.line, error.column)) from error
 

@@ -1,0 +1,26 @@
+---
+opentales: 2
+title: Why Satellites Do Not Fall
+language: en-US
+synopsis: A concise explanation of orbital motion.
+narrator: A clear, curious science narrator with a conversational delivery.
+music:
+  orbit: Light electronic pulse with a sense of scale and forward motion.
+sounds:
+  night-air: Quiet high-altitude wind and a distant city bed.
+---
+
+# The falling orbit
+
+[region night-air: use=sfx:night-air, very low, fade in 2s]
+[music orbit: low, fade in 2s, duck narration]
+
+NARRATOR (wonder, measured)
+A satellite is always falling toward Earth. It simply keeps missing the ground.
+
+[pause 900ms]
+
+NARRATOR (intimate)
+Gravity pulls it inward while its speed carries it forward. The curve of that motion is an orbit.
+
+[stop music orbit: fade out 1200ms]

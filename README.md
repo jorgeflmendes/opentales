@@ -67,62 +67,38 @@ The demo audio and documented archival excerpt retain their respective third-par
 
 ## Timeline language
 
-OpenTales Script keeps generation declarations separate from timeline orchestration:
+OpenTales Script keeps reusable declarations in a small front matter block, then reads like a screenplay:
 
 ```opentales
-production {
-  title "Why Satellites Do Not Fall"
-  language "en-US"
-  synopsis "A concise explanation of orbital motion."
+---
+opentales: 2
+title: Why Satellites Do Not Fall
+language: en-US
+synopsis: A concise explanation of orbital motion.
+narrator: Clear, curious science narrator with a conversational delivery.
+music:
+  orbit: Light electronic pulse with a sense of scale and forward motion.
+sounds:
+  night-air: Quiet high-altitude wind and a distant city bed.
+---
 
-  narrator narrator {
-    persona "Clear, curious science narrator with a conversational delivery."
-  }
+# The falling orbit
 
-  music orbit generate {
-    prompt "Light electronic pulse with a sense of scale and forward motion."
-    negative "vocals, heavy drums, trailer music"
-    intensity 0.35
-    bpm 92
-    key "A minor"
-    brightness 0.65
-    width 1.15
-  }
-}
+[region night-air: use=sfx:night-air, very low, fade in 2s]
+[music orbit: low, fade in 2s, duck narration]
 
-timeline {
-  scene opening "The falling orbit" {
-    music play orbit {
-      gain -22dB
-      fade_in 2000ms
-      duck -6dB
-      duck_attack 120ms
-      duck_release 700ms
-    }
+NARRATOR (wonder, measured)
+A satellite is always falling toward Earth. It simply keeps missing the ground.
 
-    say narrator {
-      emotion wonder
-      intensity 0.45
-      pace 118
-      style "accessible science explainer"
-      direction "Make the apparent contradiction intuitive and inviting."
-      gain 0dB
-      breath false
-      emphasis "always falling"
-      text """
-      A satellite is always falling toward Earth. It simply keeps missing the ground.
-      """
-    }
+[pause 900ms]
 
-    music stop orbit {
-      fade_out 1200ms
-    }
-  }
-}
+NARRATOR (intimate)
+Gravity pulls it inward while its speed carries it forward. The curve of that motion is an orbit.
+
+[stop music orbit: fade out 1200ms]
 ```
 
-See the [language reference](./docs/OPENTALES_SCRIPT.md) for the complete syntax and validation rules.
-`production` is the canonical root keyword; the original `podcast` keyword remains a compatible alias for existing scripts.
+See the [screenplay language reference](./docs/OPENTALES_SCRIPT.md) and the complete [runnable example](./examples/orbital-explainer.ot).
 
 ## Architecture
 

@@ -252,7 +252,7 @@ class PlanEmitter(ASTVisitor):
             self._do_sfx_play(node)
         elif operation == "audio_play":
             self._do_audio_play(node)
-        elif operation in {"region", "clip"}:
+        elif operation == "region":
             self._do_region(node)
         elif operation == "transition":
             self._do_transition(node)

@@ -15,22 +15,19 @@ These components are excluded to focus on the pipeline architecture, prevent exc
 
 ```mermaid
 flowchart LR
-    SRC["OpenTales Script"] --> SCAN["src/opentales/script/lexer.py"]
-    SCAN --> TOKENS["Tokens"]
-    TOKENS --> PARSER["src/opentales/script/parser.py"]
-    PARSER --> AST["OpenTales AST"]
+    SRC["OpenTales Script"] --> SCREENPLAY["Screenplay parser + YAML front matter"]
+    SCREENPLAY --> AST["OpenTales AST"]
     AST --> COMPILE["src/opentales/script/compiler.py"]
     COMPILE --> PLAN["ProductionPlan"]
 ```
 
-The language implementation follows a classical compiler frontend:
-- **Lexer**: tokenizes string literals, keywords, and blocks.
-- **Parser**: builds a loosely-typed AST (declarations, assets, scenes, instructions).
+The language implementation has one frontend:
+- **Screenplay parser**: reads YAML front matter plus scene, speaker, prose, and cue lines, then builds a typed AST.
 - **Compiler**: performs semantic validation, applies defaults, and lowers the AST into a strict Pydantic `ProductionPlan`.
 
 At the end of this phase, no audio exists and no absolute timestamps are computed.
 
-The compiler and workers are genre-neutral. Creative direction is carried by the `.ot` production through voice personas, delivery instructions, and asset prompts; runtime configuration is limited to model selection, resource constraints, and technical audio targets. The canonical `production` root reflects this boundary, while the legacy `podcast` root remains syntax-compatible.
+The compiler and workers are genre-neutral. Creative direction is carried by the `.ot` production through voice personas, delivery instructions, and asset prompts; runtime configuration is limited to model selection, resource constraints, and technical audio targets.
 
 ## Core Principle: Late Timeline Resolution
 
