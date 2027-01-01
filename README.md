@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/jorgeflmendes/opentales/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/jorgeflmendes/opentales/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.python.org/"><img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-20201D?logo=python&logoColor=white"></a>
   <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-6D3CCB"></a>
   <img alt="Local first" src="https://img.shields.io/badge/Runtime-local--first-20201D">
@@ -30,7 +31,7 @@ OpenTales compiles a purpose-built timeline language into a production plan, gen
 
 The engine is format- and genre-agnostic. The same `.ot` language can drive a true-crime series, a horror drama, a comedy show, a technology podcast, a narrated YouTube essay, or the voice and sound-design track for an explainer. It separates editorial intent from model execution, keeps generated assets traceable, and assembles the final mix from word-level timing rather than estimated speaking rates.
 
-Model weights, private source material, generated renders, virtual environments, and vendor repositories stay outside version control. The two explicitly published demos are the only generated audio committed to this repository.
+Model weights, private source material, generated renders, virtual environments, and vendor repositories stay outside version control. The explicitly published demo in `demo/` is the only generated audio committed to this repository.
 
 ## One language, multiple formats
 
